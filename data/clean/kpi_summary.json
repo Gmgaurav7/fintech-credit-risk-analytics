@@ -1,0 +1,13 @@
+{
+  "customers": 30000,
+  "defaults": 6636,
+  "default_rate_pct": 22.12,
+  "total_limit_ntd": 5024529680,
+  "total_bill_amt1_ntd": 1536699927,
+  "defaulter_bill_exposure_ntd": 321906801,
+  "avg_limit_ntd": 167484.32,
+  "median_limit_ntd": 140000.0,
+  "avg_utilisation_pct": 42.38,
+  "duplicate_ids": 0,
+  "missing_cells": 0
+}
