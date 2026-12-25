@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset=utf-8><title>Fintech Credit Risk Dashboard</title>
+<style>body{font-family:Arial;margin:24px;background:#f8fafc} .cards{display:flex;gap:12px;flex-wrap:wrap} .card{background:#fff;padding:16px;border-radius:10px;min-width:180px;box-shadow:0 1px 4px #ddd} select{padding:8px}</style></head>
+<body><h1>Fintech Credit Risk Dashboard</h1><p>UCI Taiwan 30,000 clients · descriptive only</p>
+<label>Risk tier <select id=f><option>All</option><option>Low</option><option>Medium</option><option>High</option><option>Very High</option></select></label>
+<div class=cards><div class=card>Customers<h2 id=c></h2></div><div class=card>Defaults<h2 id=d></h2></div><div class=card>Default rate<h2 id=r></h2></div><div class=card>Exposure NT$<h2 id=e></h2></div></div>
+<script>const D=[{"risk_tier": "Low", "customers": "13052", "defaults": "1529", "avg_limit": "238067.72908366533", "exposure": "373412835", "default_rate_pct": "11.71"}, {"risk_tier": "Medium", "customers": "10509", "defaults": "1963", "avg_limit": "134245.66371681416", "exposure": "818451810", "default_rate_pct": "18.68"}, {"risk_tier": "High", "customers": "3718", "defaults": "1348", "avg_limit": "77707.3695535234", "exposure": "165369483", "default_rate_pct": "36.26"}, {"risk_tier": "Very High", "customers": "2721", "defaults": "1796", "avg_limit": "79958.10363836825", "exposure": "179465799", "default_rate_pct": "66.01"}];function render(){const v=document.getElementById('f').value;const rows=v=='All'?D:D.filter(x=>x.risk_tier==v);
+let c=rows.reduce((a,x)=>a+ +x.customers,0),d=rows.reduce((a,x)=>a+ +x.defaults,0),e=rows.reduce((a,x)=>a+ +x.exposure,0);
+document.getElementById('c').textContent=c.toLocaleString();document.getElementById('d').textContent=d.toLocaleString();
+document.getElementById('r').textContent=(100*d/c).toFixed(2)+'%';document.getElementById('e').textContent=Math.round(e).toLocaleString();}
+document.getElementById('f').onchange=render;render();</script></body></html>
